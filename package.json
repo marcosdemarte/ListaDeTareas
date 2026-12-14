@@ -1,9 +1,13 @@
 {
   "name": "@marcosdemarte/lista-de-tareas",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "main": "src/index.js",
+  "types": "./src/index.d.ts",
   "exports": {
-    ".": "./src/index.js"
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
   },
   "scripts": {
     "postinstall": "node scripts/init-xml.js"

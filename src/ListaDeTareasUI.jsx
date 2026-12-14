@@ -255,7 +255,7 @@ export default function ListaDeTareasUI() {
     const editando = editandoId === t.id;
     const baseStyle = {
       display: "flex",
-      alignItems: "center",
+      alignItems: "flex-start",
       justifyContent: "space-between",
       background: "#222222",
       border: "1px solid #2a2a2a",
@@ -300,7 +300,7 @@ export default function ListaDeTareasUI() {
         <div
           style={{
             display: "flex",
-            alignItems: "center",
+            alignItems: "flex-start",
             gap: "12px",
             flex: 1,
           }}>
@@ -316,10 +316,10 @@ export default function ListaDeTareasUI() {
 
           {editandoId === t.id ? (
             <div style={{ display: "flex", gap: "8px", flex: 1 }}>
-              <input
-                type="text"
+              <textarea
                 value={textoEditado}
                 onChange={(e) => setTextoEditado(e.target.value)}
+                rows={3}
                 style={{
                   flex: 1,
                   background: "#333",
@@ -328,6 +328,10 @@ export default function ListaDeTareasUI() {
                   padding: "6px 10px",
                   borderRadius: "4px",
                   outline: "none",
+                  fontSize: "1rem",
+                  fontFamily: "inherit",
+                  resize: "vertical",
+                  boxSizing: "border-box",
                 }}
               />
             </div>
@@ -345,6 +349,7 @@ export default function ListaDeTareasUI() {
                     : "none",
                 flex: 1,
                 wordBreak: "break-word",
+                whiteSpace: "pre-wrap",
               }}>
               {t.texto}
             </span>
@@ -354,7 +359,7 @@ export default function ListaDeTareasUI() {
         <div
           style={{
             display: "flex",
-            alignItems: "center",
+            alignItems: "flex-start",
             gap: "12px",
           }}>
           <select
