@@ -7,6 +7,11 @@ import { obtenerTareasXML, guardarTareasXML } from "./actions";
 // (así un simple clic sobre el ítem no lo "agarra").
 const UMBRAL_ARRASTRE = 4;
 
+// Medidas fijas de los botones y del desplegable de cada ítem, para que no
+// cambien de tamaño según el texto (Editar/Guardar, Pendiente/Completado).
+const ANCHO_BOTON = "84px";
+const ANCHO_SELECT = "124px";
+
 const esCompletada = (t) =>
   t.estado === "finalizado" || t.estado === "completado";
 
@@ -387,6 +392,8 @@ export default function ListaDeTareasUI() {
               borderRadius: "4px",
               cursor: "pointer",
               fontSize: "0.9rem",
+              width: ANCHO_SELECT, // medida fija: no cambia con el texto
+              boxSizing: "border-box",
             }}>
             <option value="pendiente">Pendiente</option>
             <option value="completado">Completado</option>
@@ -405,6 +412,9 @@ export default function ListaDeTareasUI() {
                   cursor: "pointer",
                   fontWeight: "bold",
                   fontSize: "0.9rem",
+                  width: ANCHO_BOTON, // medida fija: no cambia con el texto
+                  textAlign: "center",
+                  boxSizing: "border-box",
                 }}>
                 Guardar
               </button>
@@ -418,6 +428,9 @@ export default function ListaDeTareasUI() {
                   borderRadius: "4px",
                   cursor: "pointer",
                   fontSize: "0.9rem",
+                  width: ANCHO_BOTON, // medida fija: no cambia con el texto
+                  textAlign: "center",
+                  boxSizing: "border-box",
                 }}>
                 Cancelar
               </button>
@@ -434,6 +447,9 @@ export default function ListaDeTareasUI() {
                   borderRadius: "4px",
                   cursor: "pointer",
                   fontSize: "0.9rem",
+                  width: ANCHO_BOTON, // medida fija: no cambia con el texto
+                  textAlign: "center",
+                  boxSizing: "border-box",
                   fontWeight: "500",
                 }}>
                 Editar
@@ -448,6 +464,9 @@ export default function ListaDeTareasUI() {
                   borderRadius: "4px",
                   cursor: "pointer",
                   fontSize: "0.9rem",
+                  width: ANCHO_BOTON, // medida fija: no cambia con el texto
+                  textAlign: "center",
+                  boxSizing: "border-box",
                   fontWeight: "500",
                 }}>
                 Borrar
