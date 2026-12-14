@@ -160,6 +160,8 @@ export default function ListaDeTareasUI() {
     if (guardando || editandoId === t.id) return;
     if (e.button !== undefined && e.button !== 0) return;
     if (e.target.closest("button, select, input, textarea, option, a")) return;
+    // Solo se arrastra desde el número del ítem; sobre el texto se selecciona
+    if (!e.target.closest("[data-arrastre]")) return;
 
     const fila = filaRefs.current[t.id];
     if (!fila) return;
@@ -282,7 +284,7 @@ export default function ListaDeTareasUI() {
         }
       : {
           ...baseStyle,
-          cursor: editando ? "default" : "grab", // mano abierta al pasar por encima
+          cursor: "default", // la mano solo aparece sobre el número
         };
 
     return (
@@ -305,11 +307,16 @@ export default function ListaDeTareasUI() {
             flex: 1,
           }}>
           <span
+            data-arrastre
+            title={editando ? undefined : "Arrastrar para reordenar"}
             style={{
               color: colorActivo,
               fontWeight: "bold",
               fontSize: "1.05rem",
               minWidth: "24px",
+              cursor: editando ? "default" : "grab", // mano abierta: desde acá se arrastra
+              userSelect: "none",
+              touchAction: "none",
             }}>
             {numero}.
           </span>
@@ -350,6 +357,8 @@ export default function ListaDeTareasUI() {
                 flex: 1,
                 wordBreak: "break-word",
                 whiteSpace: "pre-wrap",
+                cursor: "text", // cursor de selección: se puede marcar el texto
+                userSelect: "text",
               }}>
               {t.texto}
             </span>
